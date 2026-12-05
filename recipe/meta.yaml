@@ -1,13 +1,13 @@
 {% set name = "jax-finufft" %}
-{% set version = "1.3.1" %}
+{% set version = "1.4.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/j/jax-finufft/jax_finufft-{{ version }}.tar.gz
-  sha256: 821d981bf180916ba8c5076bd6e267a4d0e1cb0b01ea60c029859f78db5a55f1
+  url: https://files.pythonhosted.org/packages/source/j/jax-finufft/jax_finufft-{{ version }}.tar.gz
+  sha256: 6f74c2fb6a0c07d0537db2dec58d5afe1fffaa7ef245388f9f001ef4694a9069
 
 build:
   number: 0
