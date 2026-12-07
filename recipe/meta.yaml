@@ -1,5 +1,6 @@
 {% set name = "jax-finufft" %}
 {% set version = "1.4.0" %}
+{% set variant_tag = "cpu_" if cuda_compiler_version == "None" else "cuda" ~ cuda_compiler_version | replace(".", "") %}
 
 package:
   name: {{ name|lower }}
@@ -12,8 +13,7 @@ source:
 build:
   number: 0
   skip: true  # [win or py<312 or (osx and x86_64)]
-  string: cuda{{ cuda_compiler_version | replace('.', '') }}py{{ CONDA_PY }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [cuda_compiler_version != "None"]
-  string: cpu_py{{ CONDA_PY }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [cuda_compiler_version == "None"]
+  string: {{ variant_tag }}py{{ CONDA_PY }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}
 
 requirements:
   build:
