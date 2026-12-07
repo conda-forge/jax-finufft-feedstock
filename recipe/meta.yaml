@@ -28,13 +28,8 @@ requirements:
     - cmake
     - ninja
   host:
-    - nccl                                      # [cuda_compiler_version != "None"]
-    - cuda-cupti-dev                            # [cuda_compiler_version != "None"]
     - cuda-cudart-dev                           # [cuda_compiler_version != "None"]
-    - cuda-nvml-dev                             # [cuda_compiler_version != "None"]
-    - cuda-nvtx-dev                             # [cuda_compiler_version != "None"]
     - libcufft-dev                              # [cuda_compiler_version != "None"]
-    - libcufft-static                           # [cuda_compiler_version != "None"]
     - cuda-version {{ cuda_compiler_version }}  # [cuda_compiler_version != "None"]
     - python
     - scikit-build-core
