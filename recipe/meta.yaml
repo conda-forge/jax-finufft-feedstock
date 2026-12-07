@@ -11,7 +11,7 @@ source:
 
 build:
   number: 0
-  skip: true  # [win or py<311 or (osx and x86_64)]
+  skip: true  # [win or py<312 or (osx and x86_64)]
   string: cuda{{ cuda_compiler_version | replace('.', '') }}py{{ CONDA_PY }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [cuda_compiler_version != "None"]
   string: cpu_py{{ CONDA_PY }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [cuda_compiler_version == "None"]
 
@@ -27,7 +27,6 @@ requirements:
     - {{ compiler('cxx') }}
     - cmake
     - ninja
-    - jax ==0.7.2
   host:
     - nccl                                      # [cuda_compiler_version != "None"]
     - cuda-cupti-dev                            # [cuda_compiler_version != "None"]
@@ -45,10 +44,10 @@ requirements:
     - fftw
     - llvm-openmp  # [osx]
     - libgomp  # [linux]
-    - jax ==0.7.2
   run:
     - python
     - jax >=0.5.0
+    - numpy
     - pydantic >=2
 
 test:
@@ -67,6 +66,7 @@ about:
   license_file:
     - LICENSE
     - vendor/finufft/LICENSE
+    - vendor/xla_ffi/LICENSE
   summary: JAX bindings to the Flatiron Institute Non-uniform Fast Fourier Transform library
   dev_url: https://github.com/flatironinstitute/jax-finufft
 
